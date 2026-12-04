@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>J.A.R.V.I.S AI Premium 3.0</title>
+
+<style>
+:root{
+ --bg:#050b18;--panel:#0b1b2d;--cyan:#35e5ff;
+ --blue:#168dff;--muted:#8baabd;--line:#164b68;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at 50% 0%,#12365a 0%,#071426 42%,#030812 100%);
+ color:#eafaff;font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ text-align:center;padding:21px 12px 16px;
+ border-bottom:1px solid #164c68;
+ background:#06101de8;position:sticky;top:0;z-index:5;
+ backdrop-filter:blur(12px)
+}
+.brand{
+ font-size:27px;font-weight:900;letter-spacing:5px;color:var(--cyan);
+ text-shadow:0 0 12px #00cfff,0 0 28px #007cae
+}
+.tag{font-size:10px;letter-spacing:3px;color:#92b7c8;margin-top:7px}
+.status{font-size:11px;color:#40e8b4;margin-top:10px}
+.wrap{max-width:650px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+.hero{text-align:center;padding:10px 0 15px}
+.reactor{
+ width:190px;height:190px;margin:16px auto 20px;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+ border:2px solid #35e5ff;
+ box-shadow:0 0 16px #00cfff, inset 0 0 24px #007cae;
+ background:radial-gradient(circle,#123f5a 0%,#071729 58%,#06101c 70%);
+}
+.reactor:before,.reactor:after{
+ content:"";position:absolute;border-radius:50%;inset:12px;
+ border:1px dashed #48dfff;animation:spin 15s linear infinite
+}
+.reactor:after{inset:26px;border:2px solid #1488ba;animation-direction:reverse;animation-duration:9s}
+.reactor span{font-size:47px;font-weight:bold;color:#b9f8ff;text-shadow:0 0 20px #00cfff;z-index:1}
+.reactor.listening{animation:glow .7s infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{to{box-shadow:0 0 40px #00d9ff,inset 0 0 35px #00a6db}}
+.kicker{font-size:11px;letter-spacing:2px;color:#8cb7c9}
+h2{font-size:16px;letter-spacing:1.5px;color:var(--cyan);margin:22px 0 12px}
+h3{font-size:14px;color:#b8f5ff}
+.panel{
+ background:linear-gradient(145deg,#10283d,#091626);
+ border:1px solid var(--line);border-radius:17px;padding:15px;
+ box-shadow:0 8px 25px #0004;margin-bottom:13px
+}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{min-width:0}
+.btn{
+ padding:13px 15px;border:1px solid #176b8b;border-radius:12px;
+ color:#eafaff;background:#102a40;font-weight:bold
+}
+.btn.primary{
+ background:linear-gradient(120deg,#087cae,#29d5e9);
+ color:#03131c;border:0
+}
+.btn:active,.tile:active{transform:scale(.97)}
+.btn.full{width:100%;margin-top:9px}
+.row .btn{flex:1}
+select,input,textarea{
+ width:100%;padding:12px;color:#eafaff;background:#071626;
+ border:1px solid #1b5875;border-radius:11px;outline:none
+}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
+label{font-size:11px;color:#91b4c5;display:block;margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{
+ border:1px solid #174e6c;border-radius:15px;padding:16px 10px;
+ background:linear-gradient(145deg,#102940,#091625);
+ text-align:center;cursor:pointer;min-height:105px
+}
+.tile .ico{font-size:26px}
+.tile b{display:block;color:#51eaff;font-size:12px;margin:8px 0 4px}
+.tile small{font-size:10px;color:#8baabd}
+.chatbox{
+ height:300px;overflow-y:auto;background:#061321;
+ border:1px solid #174b67;border-radius:13px;padding:10px
+}
+.msg{padding:10px 12px;margin:8px 0;border-radius:12px;
+ font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:#103047;color:#a9efff;margin-right:22px}
+.msg.user{background:#164050;color:#fff;margin-left:22px;text-align:right}
+.muted{font-size:11px;color:var(--muted);line-height:1.6}
+.result{white-space:pre-wrap;line-height:1.6;font-size:13px;color:#c6f4ff}
+.nav{
+ position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);
+ background:#06101df2;border-top:1px solid #164b68;
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+ backdrop-filter:blur(12px)
+}
+.nav button{border:0;background:none;color:#8baabd;font-size:10px;padding:5px 1px}
+.nav button span{display:block;font-size:19px;margin-bottom:4px}
+.nav button.selected{color:#48eaff}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #16445d;margin:14px 0}
+footer{text-align:center;color:#547487;font-size:10px;padding:18px}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="brand">J.A.R.V.I.S</div>
+ <div class="tag">PERSONAL AI ASSISTANT • PREMIUM 3.0</div>
+ <div class="status" id="systemStatus">● SYSTEM READY</div>
+</header>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="reactor" id="reactor"><span>J</span></div>
+  <div class="kicker" id="voiceStatus">YOUR PERSONAL ASSISTANT IS READY</div>
+  <p class="muted">Speak naturally. JARVIS is listening when you activate the microphone.</p>
+  <div class="row">
+   <button class="btn primary" onclick="startListening()">🎙 SPEAK</button>
+   <button class="btn" onclick="stopAll()">■ STOP</button>
+  </div>
+  <label for="voiceLanguage">VOICE LANGUAGE</label>
+  <select id="voiceLanguage">
+   <option value="bn-IN">বাংলা • Bengali</option>
+   <option value="en-IN">English • India</option>
+   <option value="en-US">English • US</option>
+  </select>
+ </div>
+
+ <h2>✦ COMMAND CENTER</h2>
+ <div class="grid">
+  <div class="tile" onclick="showPage('assistant')"><div class="ico">🤖</div><b>AI ASSISTANT</b><small>Chat & voice commands</small></div>
+  <div class="tile" onclick="showPage('phone')"><div class="ico">📱</div><b>PHONE CONTROL</b><small>Device tools & apps</small></div>
+  <div class="tile" onclick="showPage('translator')"><div class="ico">🌐</div><b>TRANSLATOR</b><small>Bengali to English</small></div>
+  <div class="tile" onclick="showPage('email')"><div class="ico">✉️</div><b>EMAIL STUDIO</b><small>Professional email</small></div>
+  <div class="tile" onclick="showPage('search')"><div class="ico">🔎</div><b>WEB SEARCH</b><small>Search the internet</small></div>
+  <div class="tile" onclick="showPage('settings')"><div class="ico">⚙️</div><b>SETTINGS</b><small>Assistant preferences</small></div>
+ </div>
+
+ <h2>LIVE DEVICE STATUS</h2>
+ <div class="panel">
+  <div class="row">
+   <div style="flex:1"><div class="muted">BATTERY</div><h3 id="batteryInfo">Checking...</h3></div>
+   <div style="flex:1"><div class="muted">LOCAL TIME</div><h3 id="clock">--:--:--</h3></div>
+  </div>
+  <button class="btn full" onclick="refreshDevice()">↻ REFRESH STATUS</button>
+ </div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="page" id="assistant">
+ <h2>🤖 JARVIS AI ASSISTANT</h2>
+ <div class="panel">
+  <div class="chatbox" id="chatbox">
+   <div class="msg bot">Hello! I am JARVIS. বাংলায় অথবা ইংরেজিতে কথা বলো। আমি তোমার voice commands ও supported phone tasks-এ সাহায্য করব।</div>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+   <button class="btn primary" onclick="sendChat()">SEND</button>
+  </div>
+  <div class="row" style="margin-top:9px">
+   <button class="btn" onclick="startListening()">🎙 VOICE</button>
+   <button class="btn" onclick="clearChat()">CLEAR CHAT</button>
+  </div>
+ </div>
+ <p class="muted">Note: General AI answers require a secure AI backend. This offline demo handles built-in commands and basic responses.</p>
+</section>
+
+<!-- PHONE -->
+<section class="page" id="phone">
+ <h2>📱 PHONE CONTROL CENTER</h2>
+ <div class="grid">
+  <div class="tile" onclick="toggleTorch()"><div class="ico">🔦</div><b>FLASHLIGHT</b><small>Camera torch if supported</small></div>
+  <div class="tile" onclick="refreshBattery()"><div class="ico">🔋</div><b>BATTERY STATUS</b><small>Battery level</small></div>
+  <div class="tile" onclick="launch('camera')"><div class="ico">📷</div><b>CAMERA</b><small>Open camera</small></div>
+  <div class="tile" onclick="launch('whatsapp')"><div class="ico">💬</div><b>WHATSAPP</b><small>Open app if installed</small></div>
+  <div class="tile" onclick="launch('youtube')"><div class="ico">▶️</div><b>YOUTUBE</b><small>Open YouTube</small></div>
+  <div class="tile" onclick="launch('maps')"><div class="ico">🗺️</div><b>GOOGLE MAPS</b><small>Open Maps</small></div>
+  <div class="tile" onclick="launch('chrome')"><div class="ico">🌐</div><b>BROWSER</b><small>Open Google</small></div>
+  <div class="tile" onclick="launch('settings')"><div class="ico">⚙️</div><b>SETTINGS</b><small>Device settings</small></div>
+  <div class="tile" onclick="launch('dialer')"><div class="ico">📞</div><b>PHONE</b><small>Open dialer</small></div>
+  <div class="tile" onclick="launch('sms')"><div class="ico">✉️</div><b>MESSAGES</b><small>Open messaging app</small></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h3>DEVICE INFORMATION</h3>
+  <div class="result" id="deviceInfo">Device information will appear here.</div>
+  <button class="btn full" onclick="showDeviceInfo()">SHOW DEVICE INFO</button>
+ </div>
+ <p class="muted">Browser-based HTML cannot directly control Android volume, system brightness or protected settings. Use the native Android version for deeper device control.</p>
+</section>
+
+<!-- TRANSLATOR -->
+<section class="page" id="translator">
+ <h2>🌐 VOICE & TEXT TRANSLATOR</h2>
+ <div class="panel">
+  <label>ORIGINAL TEXT</label>
+  <textarea id="originalText" placeholder="বাংলায় লিখুন অথবা microphone দিয়ে বলুন..."></textarea>
+  <button class="btn full" onclick="startTranslationVoice()">🎙 SPEAK BENGALI</button>
+  <button class="btn primary full" onclick="translateNow()">TRANSLATE TO ENGLISH</button>
+  <label>ENGLISH TRANSLATION</label>
+  <textarea id="translatedText" placeholder="English translation will appear here..."></textarea>
+  <div class="row">
+   <button class="btn" onclick="copyText('translatedText')">COPY</button>
+   <button class="btn" onclick="speakText(document.getElementById('translatedText').value,'en-IN')">🔊 LISTEN</button>
+  </div>
+  <p class="muted" id="translateStatus">Internet connection is required for online translation.</p>
+ </div>
+</section>
+
+<!-- EMAIL -->
+<section class="page" id="email">
+ <h2>✉️ SMART EMAIL STUDIO</h2>
+ <div class="panel">
+  <label>EMAIL SUBJECT / TOPIC</label>
+  <input id="mailTopic" placeholder="Example: Vehicle arrived late">
+  <label>EMAIL DETAILS</label>
+  <textarea id="mailDetails" placeholder="Write the details of your email..."></textarea>
+  <label>EMAIL TONE</label>
+  <select id="mailTone">
+   <option>Professional</option>
+   <option>Formal</option>
+   <option>Polite and Professional</option>
+   <option>Short and Professional</option>
+  </select>
+  <button class="btn primary full" onclick="generateEmail()">✦ GENERATE EMAIL</button>
+  <label>GENERATED EMAIL</label>
+  <textarea id="mailOutput" style="min-height:190px" placeholder="Your email will appear here..."></textarea>
+  <div class="row">
+   <button class="btn" onclick="copyText('mailOutput')">COPY EMAIL</button>
+   <button class="btn" onclick="speakText(document.getElementById('mailOutput').value,'en-IN')">🔊 LISTEN</button>
+  </div>
+ </div>
+</section>
+
+<!-- SEARCH -->
+<section class="page" id="search">
+ <h2>🔎 SMART WEB SEARCH</h2>
+ <div class="panel">
+  <label>WHAT DO YOU WANT TO SEARCH?</label>
+  <input id="searchInput" placeholder="Search anything..." onkeydown="if(event.key==='Enter')webSearch()">
+  <button class="btn primary full" onclick="webSearch()">SEARCH GOOGLE</button>
+  <p class="muted">Search opens Google in your browser. JARVIS does not automatically read search results in this HTML version.</p>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <h2>⚙️ SYSTEM SETTINGS</h2>
+ <div class="panel">
+  <h3>VOICE SETTINGS</h3>
+  <label>ASSISTANT RESPONSE LANGUAGE</label>
+  <select id="replyLanguage">
+   <option value="auto">Same as selected voice language</option>
+   <option value="bn-IN">Bengali</option>
+   <option value="en-IN">English</option>
+  </select>
+  <label>SPEECH SPEED</label>
+  <select id="speechRate">
+   <option value="0.8">Slow</option>
+   <option value="0.95" selected>Normal</option>
+   <option value="1.1">Fast</option>
+   <option value="1.25">Very Fast</option>
+  </select>
+  <button class="btn primary full" onclick="saveSettings()">SAVE SETTINGS</button>
+  <hr>
+  <h3>ABOUT JARVIS</h3>
+  <p class="muted">J.A.R.V.I.S AI Premium 3.0<br>HTML browser edition<br>Designed for Android mobile screens.</p>
+  <button class="btn full" onclick="stopAll()">STOP VOICE & SPEECH</button>
+ </div>
+</section>
+</div>
+
+<nav class="nav">
+ <button class="selected" data-page="home" onclick="showPage('home')"><span>⌂</span>HOME</button>
+ <button data-page="assistant" onclick="showPage('assistant')"><span>🤖</span>AI CHAT</button>
+ <button data-page="phone" onclick="showPage('phone')"><span>📱</span>PHONE</button>
+ <button data-page="translator" onclick="showPage('translator')"><span>🌐</span>TRANSLATE</button>
+ <button data-page="settings" onclick="showPage('settings')"><span>⚙️</span>SETTINGS</button>
+</nav>
+<footer>J.A.R.V.I.S AI • PREMIUM 3.0 • YOUR PERSONAL ASSISTANT</footer>
+
+<script>
+"use strict";
+
+let recognition=null;
+let listening=false;
+let cameraStream=null;
+let torchOn=false;
+let batteryManager=null;
+
+const $=id=>document.getElementById(id);
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>{
+  b.classList.toggle('selected',b.dataset.page===id);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setStatus(text){$('systemStatus').textContent='● '+text}
+
+function addMessage(text,who='bot'){
+ const box=$('chatbox');
+ const div=document.createElement('div');
+ div.className='msg '+who;
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+
+function clearChat(){
+ $('chatbox').innerHTML='';
+ addMessage('Chat cleared. আমি আবার সাহায্য করতে প্রস্তুত।');
+}
+
+function selectedLang(){return $('voiceLanguage').value}
+
+function speakText(text,lang){
+ if(!text)return;
+ if(!('speechSynthesis' in window)){
+  alert('Text-to-speech is not supported in this browser.');return;
+ }
+ speechSynthesis.cancel();
+ const utter=new SpeechSynthesisUtterance(text);
+ utter.lang=lang||selectedLang();
+ utter.rate=Number($('speechRate')?.value||0.95);
+ utter.onstart=()=>setStatus('SPEAKING');
+ utter.onend=()=>setStatus('SYSTEM READY');
+ utter.onerror=()=>setStatus('VOICE ERROR');
+ speechSynthesis.speak(utter);
+}
+
+function startListening(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  alert('Speech recognition is not available. Please open this page in a supported version of Chrome and check internet connection.');
+  return;
+ }
+ if(listening&&recognition){recognition.stop();return}
+ recognition=new SR();
+ recognition.lang=selectedLang();
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+ recognition.onstart=()=>{
+  listening=true;$('reactor').classList.add('listening');
+  $('voiceStatus').textContent='LISTENING... SPEAK NOW';
+  setStatus('MICROPHONE ACTIVE');
+ };
+ recognition.onresult=e=>{
+  const heard=e.results[0][0].transcript.trim();
+  $('voiceStatus').textContent='YOU SAID: '+heard;
+  handleCommand(heard);
+ };
+ recognition.onerror=e=>{
+  $('voiceStatus').textContent='VOICE ERROR: '+e.error;
+  setStatus('VOICE ERROR');
+ };
+ recognition.onend=()=>{
+  listening=false;$('reactor').classList.remove('listening');
+  if($('systemStatus').textContent.includes('MICROPHONE'))setStatus('SYSTEM READY');
+ };
+ try{recognition.start()}catch(e){alert('Microphone could not start. Please try again.')}
+}
+
+function startTranslationVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Speech recognition is not supported in this browser.');return}
+ const r=new SR();
+ r.lang='bn-IN';r.continuous=false;r.interimResults=false;
+ $('translateStatus').textContent='Listening...';
+ r.onresult=e=>{
+  $('originalText').value=e.results[0][0].transcript;
+  $('translateStatus').textContent='Voice captured. Press Translate.';
+ };
+ r.onerror=e=>$('translateStatus').textContent='Microphone error: '+e.error;
+ r.start();
+}
+
+function stopAll(){
+ if(recognition){try{recognition.stop()}catch(e){}}
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+ listening=false;$('reactor').classList.remove('listening');
+ setStatus('SYSTEM READY');
+ $('voiceStatus').textContent='VOICE STOPPED';
+}
+
+function handleCommand(text){
+ const t=text.toLowerCase();
+ const bn=selectedLang().startsWith('bn');
+ let reply;
+ if(bn){
+  if(t.includes('সময়')||t.includes('সময়')||t.includes('time')){
+   reply='এখন সময় '+new Date().toLocaleTimeString('bn-BD');
+  }else if(t.includes('তারিখ')||t.includes('date')){
+   reply='আজকের তারিখ '+new Date().toLocaleDateString('bn-BD');
+  }else if(t.includes('ব্যাটারি')||t.includes('battery')){
+   showPage('phone');refreshBattery();
+   reply='তোমার ব্যাটারির তথ্য দেখাচ্ছি।';
+  }else if(t.includes('ইউটিউব')||t.includes('youtube')){
+   launch('youtube');reply='ইউটিউব খোলার চেষ্টা করছি।';
+  }else if(t.includes('হোয়াটসঅ্যাপ')||t.includes('হোয়াটসাপ')||t.includes('whatsapp')){
+   launch('whatsapp');reply='হোয়াটসঅ্যাপ খোলার চেষ্টা করছি।';
+  }else if(t.includes('ক্যামেরা')||t.includes('camera')){
+   launch('camera');reply='ক্যামেরা খোলার চেষ্টা করছি।';
+  }else if(t.includes('গুগল')||t.includes('search')||t.includes('সার্চ')){
+   $('searchInput').value=text;showPage('search');webSearch();
+   reply='গুগলে সার্চ করছি।';
+  }else if(t.includes('অনুবাদ')||t.includes('translate')){
+   showPage('translator');reply='ট্রান্সলেটর খুলেছি। লেখাটি বলো বা টাইপ করো।';
+  }else if(t.includes('ফ্ল্যাশ')||t.includes('torch')){
+   showPage('phone');reply='ফ্ল্যাশলাইট চালু করতে Phone Control থেকে Flashlight চাপো।';
+  }else{
+   reply='আমি তোমার কথা শুনেছি: '+text+'। এই প্রশ্নের বুদ্ধিমান AI উত্তর দিতে AI সার্ভার সংযোগ প্রয়োজন।';
+  }
+ }else{
+  if(t.includes('time')){
+   reply='The current time is '+new Date().toLocaleTimeString();
+  }else if(t.includes('date')){
+   reply='Today is '+new Date().toLocaleDateString();
+  }else if(t.includes('battery')){
+   showPage('phone');refreshBattery();reply='Showing your battery information.';
+  }else if(t.includes('youtube')){
+   launch('youtube');reply='Opening YouTube.';
+  }else if(t.includes('whatsapp')){
+   launch('whatsapp');reply='Opening WhatsApp.';
+  }else if(t.includes('camera')){
+   launch('camera');reply='Opening camera.';
+  }else if(t.includes('google')||t.includes('search')){
+   $('searchInput').value=text;showPage('search');webSearch();reply='Searching Google.';
+  }else if(t.includes('translate')){
+   showPage('translator');reply='Translator opened. Enter the text you want to translate.';
+  }else{
+   reply='I heard: '+text+'. For intelligent AI answers, connect a secure AI backend.';
+  }
+ }
+ addMessage(text,'user');
+ addMessage(reply,'bot');
+ speakText(reply,bn?'bn-IN':'en-IN');
+}
+
+function sendChat(){
+ const input=$('chatInput');
+ const text=input.value.trim();
+ if(!text)return;
+ input.value='';
+ addMessage(text,'user');
+ const t=text.toLowerCase();
+ let reply;
+ if(t.includes('time'))reply='The current time is '+new Date().toLocaleTimeString();
+ else if(t.includes('date'))reply='Today is '+new Date().toLocaleDateString();
+ else if(t.includes('hello')||t.includes('hi'))reply='Hello! I am JARVIS. How can I help you?';
+ else if(t.includes('youtube')){launch('youtube');reply='Opening YouTube.'}
+ else if(t.includes('whatsapp')){launch('whatsapp');reply='Opening WhatsApp.'}
+ else if(t.includes('battery')){showPage('phone');refreshBattery();reply='Checking battery status.'}
+ else reply='I received your message. General AI conversation requires a secure AI backend. You can still use the built-in phone commands.';
+ addMessage(reply,'bot');
+}
+
+function launch(app){
+ const urls={
+  youtube:'https://www.youtube.com',
+  whatsapp:'https://wa.me/',
+  maps:'https://maps.google.com',
+  chrome:'https://www.google.com',
+  camera:'intent://camera#Intent;scheme=android;end',
+  settings:'intent://settings#Intent;scheme=android;end',
+  dialer:'tel:',
+  sms:'sms:'
+ };
+ const url=urls[app];
+ if(!url)return;
+ if(url.startsWith('intent:')||url==='tel:'||url==='sms:'){
+  location.href=url;
+ }else{
+  window.open(url,'_blank','noopener');
+ }
+}
+
+async function refreshBattery(){
+ if(!navigator.getBattery){
+  $('batteryInfo').textContent='Not supported by this browser';return;
+ }
+ try{
+  batteryManager=await navigator.getBattery();
+  updateBattery();
+ }catch(e){$('batteryInfo').textContent='Battery unavailable'}
+}
+function updateBattery(){
+ if(!batteryManager)return;
+ $('batteryInfo').textContent=Math.round(batteryManager.level*100)+'% • '+(batteryManager.charging?'Charging':'Not charging');
+}
+function refreshDevice(){
+ refreshBattery();
+ $('clock').textContent=new Date().toLocaleTimeString();
+}
+function showDeviceInfo(){
+ $('deviceInfo').textContent=
+ 'Browser: '+navigator.userAgent+
+ '\nLanguage: '+navigator.language+
+ '\nPlatform: '+(navigator.platform||'Not provided')+
+ '\nOnline: '+(navigator.onLine?'Yes':'No');
+}
+
+async function toggleTorch(){
+ const out=$('deviceInfo');
+ try{
+  if(!cameraStream){
+   if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera API unavailable. Use HTTPS or localhost.');
+   cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+  }
+  const track=cameraStream.getVideoTracks()[0];
+  const caps=track.getCapabilities?.();
+  if(!caps?.torch)throw new Error('Torch is not supported by this phone/browser camera.');
+  torchOn=!torchOn;
+  await track.applyConstraints({advanced:[{torch:torchOn}]});
+  out.textContent='Flashlight: '+(torchOn?'ON':'OFF');
+ }catch(e){
+  out.textContent=e.message||'Flashlight unavailable. Allow camera permission.';
+ }
+}
+
+async function translateNow(){
+ const text=$('originalText').value.trim();
+ if(!text){alert('Please enter text first.');return}
+ $('translateStatus').textContent='Translating... Please wait.';
+ $('translatedText').value='';
+ try{
+  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=bn|en';
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Translation service error');
+  const data=await response.json();
+  const result=data?.responseData?.translatedText;
+  if(!result)throw new Error('No translation received');
+  $('translatedText').value=result;
+  $('translateStatus').textContent='Translation complete.';
+ }catch(e){
+  $('translateStatus').textContent='Translation failed. Check internet or try again later.';
+ }
+}
+
+function generateEmail(){
+ const topic=$('mailTopic').value.trim();
+ const details=$('mailDetails').value.trim();
+ const tone=$('mailTone').value;
+ if(!topic&&!details){alert('Please enter an email topic or details.');return}
+ const greeting=tone==='Formal'?'Dear Sir/Madam,':'Dear Team,';
+ const closing=tone==='Polite and Professional'?
+ 'I would appreciate your support in this matter.':
+ 'Kindly look into this matter and take the necessary action.';
+ const body=details||topic;
+ $('mailOutput').value=
+ 'Subject: '+topic+'\n\n'+greeting+'\n\n'+body+
+ '\n\n'+closing+
+ '\n\nThank you.\n\nBest regards';
+}
+
+async function copyText(id){
+ const text=$(id).value;
+ if(!text){alert('Nothing to copy.');return}
+ try{
+  await navigator.clipboard.writeText(text);
+  alert('Copied successfully!');
+ }catch(e){
+  $(id).select();
+  alert('Please copy the selected text manually.');
+ }
+}
+
+function webSearch(){
+ const q=$('searchInput').value.trim();
+ if(!q){alert('Enter something to search.');return}
+ window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');
+}
+
+function saveSettings(){
+ const settings={
+  replyLanguage:$('replyLanguage').value,
+  speechRate:$('speechRate').value
+ };
+ try{localStorage.setItem('jarvisSettings',JSON.stringify(settings));alert('Settings saved on this device.')}
+ catch(e){alert('Could not save settings in this browser.')}
+}
+
+function loadSettings(){
+ try{
+  const s=JSON.parse(localStorage.getItem('jarvisSettings')||'{}');
+  if(s.replyLanguage)$('replyLanguage').value=s.replyLanguage;
+  if(s.speechRate)$('speechRate').value=s.speechRate;
+ }catch(e){}
+}
+
+window.addEventListener('beforeunload',()=>{
+ if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
+});
+window.addEventListener('online',()=>setStatus('SYSTEM ONLINE'));
+window.addEventListener('offline',()=>setStatus('OFFLINE'));
+
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString(),1000);
+refreshDevice();
+loadSettings();
+</script>
+</body>
+</html>

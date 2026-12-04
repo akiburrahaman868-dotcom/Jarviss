@@ -1,0 +1,87 @@
+<resources>
+    <string name="app_name">Jarvis AI</string>
+    <string name="brand_title">J.A.R.V.I.S</string>
+    <string name="brand_tagline">PERSONAL AI ASSISTANT • LIVE 3.0</string>
+    <string name="status_ready">SYSTEM READY</string>
+    <string name="status_listening">LIVE MICROPHONE ACTIVE</string>
+    <string name="status_thinking">GEMINI PROCESSING</string>
+    <string name="status_speaking">SPEAKING RESPONSE</string>
+    <string name="status_live_loop">LIVE CONVERSATION ON</string>
+    <string name="status_error">ATTENTION NEEDED</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_chat">AI Chat</string>
+    <string name="nav_phone">Phone</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_voice_ready">YOUR PERSONAL ASSISTANT IS READY</string>
+    <string name="home_voice_hint">Speak naturally in Bengali, English, or Hindi. Tap Live Talk for real-time back-and-forth conversation.</string>
+    <string name="btn_live_talk">LIVE TALK</string>
+    <string name="btn_end_live">END LIVE</string>
+    <string name="btn_speak">SPEAK</string>
+    <string name="btn_stop">STOP</string>
+    <string name="label_voice_language">VOICE LANGUAGE</string>
+    <string name="section_command_center">COMMAND CENTER</string>
+    <string name="section_live_status">LIVE DEVICE STATUS</string>
+    <string name="btn_refresh_status">REFRESH STATUS</string>
+    <string name="btn_open_hud">Floating HUD</string>
+
+    <!-- Command Center Tiles -->
+    <string name="tile_assistant">AI ASSISTANT</string>
+    <string name="tile_assistant_sub">Live chat &amp; commands</string>
+    <string name="tile_phone">PHONE &amp; CONTACTS</string>
+    <string name="tile_phone_sub">Calls, torch &amp; apps</string>
+    <string name="tile_translator">AI TRANSLATOR</string>
+    <string name="tile_translator_sub">Bengali, English &amp; more</string>
+    <string name="tile_email">EMAIL STUDIO</string>
+    <string name="tile_email_sub">Draft &amp; send with Gemini</string>
+    <string name="tile_search">SMART SEARCH</string>
+    <string name="tile_search_sub">AI summary &amp; Google</string>
+    <string name="tile_settings">SETTINGS</string>
+    <string name="tile_settings_sub">Voice, HUD &amp; AI status</string>
+
+    <!-- Chat -->
+    <string name="chat_title">JARVIS AI ASSISTANT</string>
+    <string name="chat_placeholder">Ask anything or command your phone…</string>
+    <string name="btn_send">SEND</string>
+    <string name="btn_voice">VOICE</string>
+    <string name="btn_clear_chat">CLEAR</string>
+    <string name="chat_welcome">Hello! I am J.A.R.V.I.S powered by Gemini AI. বাংলায় অথবা ইংরেজিতে কথা বলো—আমি লাইভ কথা বলতে, কল/মেসেজ করতে, ফ্ল্যাশলাইট চালাতে, অ্যালার্ম সেট করতে এবং যেকোনো অ্যাপ খুলতে পারি।</string>
+
+    <!-- Phone & Contacts -->
+    <string name="phone_title">PHONE CONTROL CENTER</string>
+    <string name="tab_controls">Controls</string>
+    <string name="tab_contacts">Contacts</string>
+    <string name="contacts_permission_title">Connect Your Contacts</string>
+    <string name="contacts_permission_desc">Allow Contacts access so Jarvis can search, dial, SMS, or WhatsApp your contacts directly by voice or tap.</string>
+    <string name="btn_grant_contacts">Allow Contacts Access</string>
+    <string name="contacts_search_placeholder">Search name or phone number…</string>
+    <string name="quick_dial_placeholder">Enter phone number…</string>
+
+    <!-- Tools -->
+    <string name="tools_title">AI STUDIO &amp; TOOLS</string>
+    <string name="tab_translator">Translate</string>
+    <string name="tab_email">Email</string>
+    <string name="tab_search">Search</string>
+
+    <!-- Floating HUD -->
+    <string name="hud_title">JARVIS LIVE HUD</string>
+    <string name="hud_subtitle">Real-time voice &amp; action console</string>
+    <string name="hud_empty_actions">Say a command like "Turn on flashlight", "Call Mom", or "Open YouTube".</string>
+
+    <!-- Settings -->
+    <string name="settings_title">SYSTEM SETTINGS</string>
+    <string name="ai_engine_title">GEMINI AI ENGINE</string>
+    <string name="ai_engine_connected">CONNECTED • FIREBASE AI LOGIC</string>
+    <string name="ai_engine_desc">Gemini is authenticated automatically via Firebase App Check. No manual API key is needed—all AI chat, live voice, translation, and email features are active right away.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_arc_reactor">Jarvis Arc Reactor voice orb</string>
+    <string name="cd_floating_hud">Toggle floating command dashboard</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_copy">Copy text</string>
+    <string name="cd_listen">Listen aloud</string>
+</resources>

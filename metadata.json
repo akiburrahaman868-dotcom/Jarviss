@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis AI",
+  "description": "Personal AI voice assistant with real-time conversation, phone controls, contacts, translator, email studio, and floating dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
